@@ -113,7 +113,7 @@ Claude Code는 대화를 로컬에 저장합니다. 작업이 여러 번에 걸�
 
 ## 더 배우기 — Anthropic 공식 무료 강좌
 
-Anthropic Academy의 **[Claude Code in Action](https://anthropic.skilljar.com/claude-code-in-action)**(무료)은 "단일 프롬프트를 넘어 **더 길고, 덜 감독하고, 팀 단위** 워크플로로" 나아가려는 개발자를 위한 실습 강좌입니다 — 플랜 모드·되감기, CLAUDE.md·스킬·권한, 예약 루틴·GitHub Actions, 무인 실행 검증까지. 이 강의를 마쳤다면 다음 단계로 좋습니다. 전체 리소스 지도는 [참고 자료 챕터](#ch18)를 보세요.
+Claude Academy의 **[Claude Code in action](https://academy.claude.com/courses/claude-code-in-action)**(무료)은 "단일 프롬프트를 넘어 **더 길고, 덜 감독하고, 팀 단위** 워크플로로" 나아가려는 개발자를 위한 실습 강좌입니다 — 플랜 모드·되감기, CLAUDE.md·스킬·권한, 예약 루틴·GitHub Actions, 무인 실행 검증까지. 이 강의를 마쳤다면 다음 단계로 좋습니다. 전체 리소스 지도는 [참고 자료 챕터](#ch18)를 보세요.
 
 ---
 
