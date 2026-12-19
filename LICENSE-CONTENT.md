@@ -6,13 +6,15 @@ Copyright © 2026 AI_Innovation_Studio
 
 ## 적용 범위 · Scope
 
-이 라이선스는 이 저장소의 **강의 콘텐츠**에 적용됩니다.
+CC BY-NC-ND 4.0은 이 저장소의 **강의 콘텐츠**에 적용됩니다.
 
 - `content/` 아래의 모든 Markdown 원고
-- 빌드 산출물 `index.html` 에 담긴 본문·퀴즈·해설
+- 빌드 산출물 `index.html`에 담긴 본문·퀴즈·해설
 - `og.png` 등 강의용 이미지
 
-빌드 스크립트(`build_course.py`) 등 **소스 코드는 MIT 라이선스**입니다. [`LICENSE`](LICENSE) 참고.
+[`LICENSE`](LICENSE)의 MIT 라이선스는 빌드 스크립트(`build_course.py`) 등 **소스 코드에만** 적용됩니다.
+
+The MIT license in [`LICENSE`](LICENSE) applies only to source code, including `build_course.py`. The course manuscripts in `content/`, the course content in `index.html`, and images such as `og.png` are covered by CC BY-NC-ND 4.0.
 
 ## 허용되는 것 · You may
 
