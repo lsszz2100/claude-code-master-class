@@ -1,13 +1,17 @@
 # Claude Code 마스터 클래스
 
+[![Live site](https://img.shields.io/badge/live-site-087F5B)](https://claude-code-tutorial-ko.vercel.app)
+[![Code license MIT](https://img.shields.io/badge/code-MIT-2563EB)](LICENSE)
+[![Content license CC BY-NC-ND 4.0](https://img.shields.io/badge/content-CC%20BY--NC--ND%204.0-7057B8)](LICENSE-CONTENT.md)
+![Language Korean](https://img.shields.io/badge/language-Korean-555555)
+
 [English](README.md) · **한국어**
 
-> 설치부터 컨텍스트 엔지니어링·하네스까지, Claude Code를 한국어로 정리한 종합 실전 강의.
+## 한눈에
 
-**라이브** → <https://claude-code-tutorial-ko.vercel.app>
+Claude Code를 처음 쓰거나 작업 흐름을 개선하려는 개발자를 위한 무료 한국어 강의입니다. 설치부터 컨텍스트 엔지니어링과 하네스 구성까지 배웁니다.
 
-17개 챕터, 15세트 45문항의 확인 퀴즈, 브라우저에서 바로 만져 보는 놀이터 3종, 수료증 생성까지
-**단일 HTML 파일 하나**로 동작하는 정적 강의 사이트입니다.
+정적 HTML 파일 하나에 17개 챕터, 퀴즈 15세트(45문항), 브라우저 실습 3종, 수료증 생성 기능을 담았습니다.
 
 > [!NOTE]
 > 이 강의는 공개된 공식 문서를 참고해 집필한 **비공식 학습 자료**입니다.
@@ -18,7 +22,7 @@
 | 구성 | 내용 |
 |---|---|
 | **강의 본문** | 설치·권한·모델·명령어·CLAUDE.md·자동 기억·서브에이전트·스킬·훅·MCP·오케스트레이션·컨텍스트 엔지니어링·하네스/루프·프롬프트 가이드 |
-| **확인 퀴즈** | 챕터마다 3문항, 오답 시 정답과 해설 표시, 진도·점수는 브라우저에 저장 |
+| **확인 퀴즈** | 세트당 3문항, 오답 시 정답과 해설 표시, 진도·점수는 브라우저에 저장 |
 | **놀이터** | 슬래시 커맨드 터미널 시뮬레이터(미션 6개 · Tab 완성 · 히스토리) · 확장 선택 진단기(2단계 분기 + 복사 가능한 설정 스니펫) · 모델 비용 계산기(캐싱·배치 할인·모델 4종 비교) |
 | **수료증** | 이름을 넣어 PNG로 저장 (브라우저 안에서만 생성, 서버 전송 없음) |
 | **본문 전문 검색** | `Ctrl`/`⌘` + `K` — 제목뿐 아니라 본문까지 검색하고 해당 문단으로 이동 |

@@ -1,25 +1,28 @@
 # Claude Code Master Class
 
+[![Live site](https://img.shields.io/badge/live-site-087F5B)](https://claude-code-tutorial-ko.vercel.app)
+[![Code license MIT](https://img.shields.io/badge/code-MIT-2563EB)](LICENSE)
+[![Content license CC BY-NC-ND 4.0](https://img.shields.io/badge/content-CC%20BY--NC--ND%204.0-7057B8)](LICENSE-CONTENT.md)
+![Language Korean](https://img.shields.io/badge/language-Korean-555555)
+
 **English** · [한국어](README.ko.md)
 
-> A complete hands-on course on Claude Code in Korean, from installation to context engineering and harnesses.
+## At a glance
 
-**Live** → <https://claude-code-tutorial-ko.vercel.app>
+This free course in Korean is for developers getting started with Claude Code or refining their workflows. It covers installation, context engineering, and building harnesses.
 
-17 chapters, 45 check questions in 15 sets, three playgrounds you can touch right in the browser, and certificate generation — a static course site that runs from **one HTML file**.
+A single static HTML file includes 17 chapters, 15 quizzes (45 questions), three browser playgrounds, and a certificate generator.
 
 > [!NOTE]
-> This course is **unofficial learning material** written with reference to the public official documentation.
-> It is not affiliated with, sponsored by or endorsed by Anthropic PBC; Claude and Claude Code are trademarks of Anthropic PBC.
+> This **unofficial course** draws on Anthropic’s public documentation.
+> It is not affiliated with, sponsored by or endorsed by Anthropic PBC. Claude and Claude Code are trademarks of Anthropic PBC.
 
-> **Language note** — the course content is in Korean; this README is the English introduction.
-
-## What is inside
+## What’s included
 
 | Part | Content |
 |---|---|
 | **Course body** | Installation, permissions, models, commands, `CLAUDE.md`, auto memory, subagents, skills, hooks, MCP, orchestration, context engineering, harness and loop, prompt guide |
-| **Check questions** | Three per chapter, answers and explanations shown on a wrong answer, progress and score stored in the browser |
+| **Quizzes** | Three questions per quiz. Incorrect answers reveal the correct answer and an explanation. Progress and scores are stored in the browser. |
 | **Playground** | Slash-command terminal simulator (6 missions, Tab completion, history) · extension chooser (two-step branching with copyable config snippets) · model cost calculator (caching, batch discount, four models compared) |
 | **Certificate** | Enter a name and save a PNG (generated in the browser only; nothing is sent to a server) |
 | **Full-text search** | `Ctrl`/`⌘` + `K` — searches the body as well as headings and jumps to the paragraph |
