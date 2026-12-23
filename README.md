@@ -27,6 +27,12 @@ A single static HTML file includes 17 chapters, 15 quizzes (45 questions), three
 | **Certificate** | Enter a name and save a PNG (generated in the browser only; nothing is sent to a server) |
 | **Full-text search** | `Ctrl`/`⌘` + `K` — searches the body as well as headings and jumps to the paragraph |
 
+## Go further: the Claude 100 e-book
+
+The course is free. If you want a longer step-by-step path, the same author sells **Claude 100**, a Korean e-book (PDF and EPUB): [WikiDocs, 9,000 KRW](https://wikidocs.net/buy/ebook/19729) · [Yes24](https://www.yes24.com/product/goods/203153839) · [Kyobo](https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013911851)
+
+Its study materials are open in the [Claude_100 repository](https://github.com/lsszz2100/Claude_100), so you can look before you buy.
+
 ## Repository layout
 
 ```

@@ -27,6 +27,12 @@ Claude Code를 처음 쓰거나 작업 흐름을 개선하려는 개발자를 �
 | **수료증** | 이름을 넣어 PNG로 저장 (브라우저 안에서만 생성, 서버 전송 없음) |
 | **본문 전문 검색** | `Ctrl`/`⌘` + `K` — 제목뿐 아니라 본문까지 검색하고 해당 문단으로 이동 |
 
+## 더 배우고 싶다면: 전자책 『Claude 100』
+
+이 강의는 무료입니다. 더 긴 단계별 과정이 필요하시면 같은 저자의 유료 전자책 **Claude 100**(PDF·EPUB)이 있습니다. [위키독스 9,000원](https://wikidocs.net/buy/ebook/19729) · [예스24](https://www.yes24.com/product/goods/203153839) · [교보문고](https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013911851)
+
+학습 자료가 [Claude_100 저장소](https://github.com/lsszz2100/Claude_100)에 공개되어 있으니 먼저 살펴보고 결정하세요.
+
 ## 저장소 구조
 
 ```
