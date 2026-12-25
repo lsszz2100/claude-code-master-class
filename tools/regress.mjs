@@ -383,6 +383,35 @@ await check('읽음 진도 전 챕터 기록', async ({ page, note }) => {
   expect(label.includes(`${total}/${total}`), `진도 표시가 "${label}"`);
   note(`${read}/${total}`);
 });
+await check('챕터 북마크 (토글·새로고침 유지·필터·저장 설정)', async ({ page, note }) => {
+  const stars = page.locator('.toc-bm');
+  const off = () => stars.evaluateAll(bs => bs.length === 18 && bs.every(b => b.getAttribute('aria-pressed') === 'false'));
+  const selected = () => page.locator('.toc-bm[aria-pressed=true]').evaluateAll(bs => bs.map(b => b.dataset.bm).join(','));
+  const stored = () => page.evaluate(() => localStorage.getItem('cc_bookmarks'));
+  const filter = page.locator('#bmFilter');
+  expect(await off(), '초기 별 18개');
+  await filter.click();
+  expect(await page.isVisible('#bmEmpty'), '빈 목록 안내');
+  await filter.click();
+  for (const id of ['ch4', 'ch9']) await page.click(`[data-bm="${id}"]`);
+  expect(await selected() === 'ch4,ch9' && await stored() === '["ch4","ch9"]', '별 선택·저장');
+  await filter.click();
+  await page.reload();
+  expect(await selected() === 'ch4,ch9' && await filter.getAttribute('aria-pressed') === 'false', '새로고침 복원');
+  await filter.click();
+  expect(await page.textContent('#bmCount') === '2' && await stars.evaluateAll(bs => bs.every(b =>
+    (b.closest('.toc-group').offsetParent !== null) === ['ch4', 'ch9'].includes(b.dataset.bm))), '목차 필터');
+  await page.click('[data-bm="ch4"]');
+  await page.click('[data-bm="ch9"]');
+  expect(await page.isVisible('#bmEmpty'), '마지막 별 해제');
+  await filter.click();
+  await page.click('[data-bm="ch4"]');
+  await page.click('[data-legal="storage"]');
+  await page.click('.sw[data-pref="bookmarks"]');
+  expect(await stored() === null && await off(), '저장 해제 후 초기화');
+  note('18개 · 빈 목록 · 저장 해제');
+});
+
 
 // 12. 진도 초기화 → 즉시 맨 위, 재기록 없음
 // scrollTo({behavior:'auto'}) 는 CSS scroll-behavior:smooth 를 따라 8만px 를 천천히 올라갔고,

@@ -389,6 +389,8 @@ def build():
             f'<div class="toc-group{" has-subs" if sub_html else ""}">'
             f'<a class="toc-ch" href="#ch{i}"><span class="toc-num">{i:02d}</span>'
             f'<span class="toc-label">{html.escape(title)}</span>{caret}</a>'
+            f'<button class="toc-bm" type="button" data-bm="ch{i}" aria-pressed="false" '
+            f'aria-label="{html.escape(title)} 북마크" title="챕터 북마크">☆</button>'
             f'<div class="toc-subs"><div class="toc-subs-inner">{sub_html}</div></div>'
             f'</div>'
         )
@@ -540,7 +542,16 @@ code,pre,.mono{font-family:"SF Mono",ui-monospace,"JetBrains Mono","D2Coding",Me
 .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
 .brand b{font-size:14.5px;letter-spacing:.2px}
 .brand small{display:block;color:var(--ink-dim);font-size:11.5px;font-weight:400;margin-top:2px}
-.toc-group{margin-bottom:2px}
+.toc-group{position:relative;margin-bottom:2px}
+.toc-group .toc-ch{padding-right:36px}
+.toc-bm,.bm-filter{background:transparent;color:var(--ink-dim);border:0;border-radius:7px;cursor:pointer}
+.toc-bm{position:absolute;right:2px;top:3px;width:32px;height:32px;padding:0;font-size:18px}
+.toc-bm:hover,.toc-bm.on,.bm-filter:hover,.bm-filter[aria-pressed=true]{background:var(--panel2);color:var(--accent)}
+.toc-bm:focus-visible,.bm-filter:focus-visible{outline:2px solid var(--accent)}
+.bm-bar{margin:0 6px 8px}
+.bm-filter{padding:6px;font-size:13px}
+.bm-empty{margin:8px 12px;font-size:13px}
+.bm-only .toc-group:not(.bm){display:none}
 .toc-ch{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
 .toc-ch:hover{background:var(--panel2);text-decoration:none}
 .toc-ch.active{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
@@ -1303,6 +1314,7 @@ pre.mermaid .copy-btn{display:none}
           <tr><th>저장 이름</th><th>내용</th><th>목적</th><th>보관 기간</th></tr>
           <tr><td><code>cc-theme</code></td><td>밝은 테마 / 어두운 테마 선택값</td><td>재방문 시 화면 유지</td><td>삭제 전까지</td></tr>
           <tr><td><code>cc_read</code></td><td>읽은 챕터 번호 목록</td><td>완주 진도 표시</td><td>삭제 전까지</td></tr>
+          <tr><td><code>cc_bookmarks</code></td><td>북마크한 챕터 번호 목록</td><td>북마크 표시·목차 필터</td><td>삭제 전까지</td></tr>
           <tr><td><code>cc_quiz</code></td><td>퀴즈 문항별 선택한 보기 번호</td><td>정답 표시·점수·수료증</td><td>삭제 전까지</td></tr>
           <tr><td><code>cc_prefs</code></td><td>아래 저장소 설정값</td><td>이용자의 선택을 기억하기 위한 필수 항목</td><td>삭제 전까지</td></tr>
         </table>
@@ -1355,6 +1367,10 @@ pre.mermaid .copy-btn{display:none}
           <button class="sw" type="button" role="switch" data-pref="quiz" aria-checked="true" aria-label="퀴즈 답안 기억"></button>
         </div>
         <div class="sw-row">
+          <div class="sw-txt"><b>챕터 북마크 기억</b><span>북마크한 챕터 목록을 저장합니다. <code>cc_bookmarks</code></span></div>
+          <button class="sw" type="button" role="switch" data-pref="bookmarks" aria-checked="true" aria-label="챕터 북마크 기억"></button>
+        </div>
+        <div class="sw-row">
           <div class="sw-txt"><b>설정값 저장</b><span>위 선택을 기억하기 위한 항목이라 끌 수 없습니다. <code>cc_prefs</code></span></div>
           <span class="sw-required">필수</span>
         </div>
@@ -1373,7 +1389,7 @@ pre.mermaid .copy-btn{display:none}
 <div class="consent" id="consent">
   <div class="consent-in">
     <p><b>이 사이트는 쿠키와 추적 도구를 사용하지 않습니다.</b><br>
-      학습 진도와 화면 테마만 이용자의 브라우저에 저장되며, 서버로 전송되지 않습니다. 저장을 원하지 않으시면 설정에서 끄실 수 있습니다.</p>
+      학습 진도·퀴즈 답안·테마·북마크가 이용자의 브라우저에 저장되며, 서버로 전송되지 않습니다. 저장을 원하지 않으시면 설정에서 끄실 수 있습니다.</p>
     <div class="consent-btns">
       <button type="button" id="consentPrefs">저장소 설정</button>
       <button type="button" id="consentOk" class="primary">확인</button>
@@ -1388,6 +1404,8 @@ pre.mermaid .copy-btn{display:none}
     </div>
     <button class="search-trigger" id="searchBtn"><span>🔍</span><span>검색</span><kbd>Ctrl K</kbd></button>
     <div class="read-progress" id="readProgress"></div>
+    <div class="bm-bar"><button type="button" class="bm-filter" id="bmFilter" aria-pressed="false">⭐ 북마크만 <b id="bmCount">0</b></button></div>
+    <p class="bm-empty" id="bmEmpty" hidden>북마크한 챕터가 없습니다. 목차의 ☆를 눌러 추가해 보세요.</p>
     <nav aria-label="강의 목차">
       <a class="toc-ch" href="#top"><span class="toc-num">◆</span><span>개요</span></a>
       {{SIDEBAR}}
@@ -1461,9 +1479,9 @@ document.querySelectorAll('pre code').forEach(b=>{
 // 이 사이트는 쿠키를 사용하지 않는다. 아래 항목만 브라우저 localStorage에 저장하며,
 // 이용자가 [저장소 설정]에서 끄면 즉시 삭제하고 이후 저장하지 않는다.
 const PREF_KEY='cc_prefs';
-const STORE_KEYS={theme:'cc-theme',progress:'cc_read',quiz:'cc_quiz'};
+const STORE_KEYS={theme:'cc-theme',progress:'cc_read',quiz:'cc_quiz',bookmarks:'cc_bookmarks'};
 const prefs=(function(){
-  const d={theme:true,progress:true,quiz:true,ack:false};
+  const d={theme:true,progress:true,quiz:true,bookmarks:true,ack:false};
   try{ const v=localStorage.getItem(PREF_KEY); if(v) Object.assign(d,JSON.parse(v)); }catch(_){}
   return d;
 })();
@@ -1570,8 +1588,39 @@ document.querySelectorAll('.content a[href^="http"]').forEach(a=>{a.target='_bla
 
 // ===== localStorage 헬퍼 =====
 const LS=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(_){return d;}};
-const GATE={cc_read:'progress',cc_quiz:'quiz'};   // 설정에서 끈 항목은 저장하지 않는다
+const GATE={cc_read:'progress',cc_quiz:'quiz',cc_bookmarks:'bookmarks'};   // 설정에서 끈 항목은 저장하지 않는다
 const LSset=(k,v)=>{const g=GATE[k]; if(g&&!prefs[g]) return; try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}};
+
+const bmIds=new Set(chapters.filter(c=>c.matches('.chapter') && /^ch[0-9]+$/.test(c.id)).map(c=>c.id));
+const bmButtons=document.querySelectorAll('.toc-bm');
+const bmFilter=document.getElementById('bmFilter');
+const savedBookmarks=prefs.bookmarks ? LS('cc_bookmarks',[]) : [];
+const bmSet=new Set(Array.isArray(savedBookmarks) ? savedBookmarks.filter(id=>bmIds.has(id)) : []);
+if(!Array.isArray(savedBookmarks) || savedBookmarks.length!==bmSet.size) LSset('cc_bookmarks',[...bmSet]);
+let bmOnly=false;
+function renderBookmarks(){
+  bmButtons.forEach(btn=>{
+    const on=bmSet.has(btn.dataset.bm);
+    btn.setAttribute('aria-pressed',String(on));
+    btn.textContent=on?'★':'☆';
+    btn.classList.toggle('on',on);
+    btn.closest('.toc-group').classList.toggle('bm',on);
+  });
+  document.getElementById('bmCount').textContent=bmSet.size;
+  document.getElementById('sidebar').classList.toggle('bm-only',bmOnly);
+  bmFilter.setAttribute('aria-pressed',String(bmOnly));
+  document.getElementById('bmEmpty').hidden=!bmOnly || bmSet.size>0;
+}
+function toggleBookmark(id){
+  if(!bmIds.has(id)) return;
+  if(!bmSet.delete(id)) bmSet.add(id);
+  LSset('cc_bookmarks',[...bmSet]);
+  renderBookmarks();
+}
+bmButtons.forEach(btn=>btn.addEventListener('click',()=>toggleBookmark(btn.dataset.bm)));
+bmFilter.addEventListener('click',()=>{bmOnly=!bmOnly; renderBookmarks();});
+renderBookmarks();
+
 
 // ===== 코드 복사 버튼 =====
 document.querySelectorAll('.content pre:not(.mermaid)').forEach(pre=>{
@@ -3198,6 +3247,7 @@ function setPref(name,on){
   const key=STORE_KEYS[name];
   if(!on){
     try{ localStorage.removeItem(key); }catch(_){}
+    if(name==='bookmarks'){ bmSet.clear(); renderBookmarks(); }
     if(name==='progress'){ readSet.clear(); renderProgress(); }
     if(name==='quiz'){
       for(const k in quizState) delete quizState[k];
@@ -3209,6 +3259,7 @@ function setPref(name,on){
     // 다시 켜면 지금 상태부터 저장한다
     if(name==='theme'){ try{ localStorage.setItem('cc-theme',root.getAttribute('data-theme')); }catch(_){} }
     if(name==='progress') LSset('cc_read',[...readSet]);
+    if(name==='bookmarks') LSset('cc_bookmarks',[...bmSet]);
     if(name==='quiz') LSset('cc_quiz',quizState);
     renderProgress();
   }
@@ -3218,13 +3269,14 @@ legalModal.querySelectorAll('.sw[data-pref]').forEach(sw=>{
   sw.addEventListener('click',()=>setPref(sw.dataset.pref, sw.getAttribute('aria-checked')!=='true'));
 });
 document.getElementById('swClearAll').addEventListener('click',()=>{
-  if(!confirm('이 브라우저에 저장된 진도·퀴즈·테마·설정값을 모두 삭제합니다. 계속할까요?')) return;
+  if(!confirm('이 브라우저에 저장된 진도·퀴즈·테마·북마크·설정값을 모두 삭제합니다. 계속할까요?')) return;
   Object.values(STORE_KEYS).concat([PREF_KEY]).forEach(k=>{ try{localStorage.removeItem(k);}catch(_){} });
   readSet.clear();
   for(const k in quizState) delete quizState[k];
   document.querySelectorAll('.quiz-q').forEach(clearQuizQ);
   document.querySelectorAll('.quiz-retry').forEach(b=>b.hidden=true);
-  Object.assign(prefs,{theme:true,progress:true,quiz:true,ack:true});
+  bmSet.clear(); bmOnly=false; renderBookmarks();
+  Object.assign(prefs,{theme:true,progress:true,quiz:true,bookmarks:true,ack:true});
   savePrefs();
   renderQuizChip(); renderProgress(); restartTop(); renderPrefs();
 });

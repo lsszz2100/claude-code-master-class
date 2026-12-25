@@ -5,7 +5,7 @@
 [![Content license CC BY-NC-ND 4.0](https://img.shields.io/badge/content-CC%20BY--NC--ND%204.0-7057B8)](LICENSE-CONTENT.md)
 ![Language Korean](https://img.shields.io/badge/language-Korean-555555)
 
-[English](README.md) · **한국어**
+[English](README.md) · **한국어** · [中文](README.zh.md) · [日本語](README.ja.md)
 
 ## 한눈에
 
@@ -26,6 +26,7 @@ Claude Code를 처음 쓰거나 작업 흐름을 개선하려는 개발자를 �
 | **놀이터** | 슬래시 커맨드 터미널 시뮬레이터(미션 6개 · Tab 완성 · 히스토리) · 확장 선택 진단기(2단계 분기 + 복사 가능한 설정 스니펫) · 모델 비용 계산기(캐싱·배치 할인·모델 4종 비교) |
 | **수료증** | 이름을 넣어 PNG로 저장 (브라우저 안에서만 생성, 서버 전송 없음) |
 | **본문 전문 검색** | `Ctrl`/`⌘` + `K` — 제목뿐 아니라 본문까지 검색하고 해당 문단으로 이동 |
+| **챕터 북마크** | ☆를 눌러 표시하고 목차에서 북마크한 챕터만 볼 수 있습니다. 목록은 브라우저에만 저장됩니다. |
 
 ## 더 배우고 싶다면: 전자책 『Claude 100』
 
@@ -42,8 +43,9 @@ course-site/
 │  ├─ 01-intro-install.md
 │  ├─ …
 │  └─ 17-references.md
+├─ templates/           # 프로젝트 지침·서브에이전트·훅
 ├─ tools/prerender.mjs  # 빌드 후처리 — 도표·코드 강조를 미리 렌더해 외부 CDN 의존을 없앤다
-├─ tools/regress.mjs    # 회귀 검증 — 이동 정확도·검색·진도·인쇄·놀이터 등 18건 + 성능 지표
+├─ tools/regress.mjs    # 회귀 검증 — 이동 정확도·검색·북마크·진도·인쇄·놀이터 등 33건 + 성능 지표
 ├─ tools/chromedeps.mjs # 위 두 스크립트가 쓰는 Chromium 라이브러리 경로 처리
 ├─ index.html           # 빌드 산출물 (배포되는 파일, 커밋 대상)
 ├─ robots.txt  sitemap.xml   # 빌드가 함께 생성한다
@@ -52,6 +54,10 @@ course-site/
 ```
 
 `index.html`은 **생성물**입니다. 직접 고치지 말고 `content/`와 `build_course.py`를 고친 뒤 다시 빌드하세요.
+
+## 스타터 템플릿
+
+[templates/](templates/)에서 6·7·9장의 프로젝트 지침, 코드 리뷰 에이전트, 포맷 훅 예시를 골라 프로젝트에 맞게 수정하세요.
 
 ## 빌드
 
@@ -75,7 +81,7 @@ python3 -m http.server 8899
 
 ## 회귀 검증
 
-빌드한 뒤 반드시 돌리세요. 내장 정적 서버로 `index.html`을 띄워 18건을 검사합니다.
+빌드한 뒤 반드시 돌리세요. 내장 정적 서버로 `index.html`을 띄워 북마크 저장과 필터를 포함한 33건을 검사합니다.
 
 ```bash
 node tools/regress.mjs                       # 로컬 빌드
@@ -117,6 +123,7 @@ npx vercel deploy --prod --yes
 | `cc-theme` | 밝은/어두운 테마 선택 |
 | `cc_read` | 읽은 챕터 목록 |
 | `cc_quiz` | 퀴즈 문항별 선택 |
+| `cc_bookmarks` | 북마크한 챕터 번호 목록 |
 | `cc_prefs` | 위 항목의 저장 여부 설정 |
 
 사이트 하단 **저장소 설정**에서 항목별로 끄거나 전부 삭제할 수 있습니다.

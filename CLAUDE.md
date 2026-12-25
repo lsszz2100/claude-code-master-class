@@ -7,7 +7,7 @@
 
 ## 5대 필수 검증 및 작업 의무
 1. **무조건 실검증 (Practical Verification)**:
-   - 빌드(`python3 build_course.py && node tools/prerender.mjs`) 및 회귀 테스트(`node tools/regress.mjs`) 직접 실행 및 전건 통과(`32/32 PASS`) 확인 필수.
+   - 빌드(`python3 build_course.py && node tools/prerender.mjs`) 및 회귀 테스트(`node tools/regress.mjs`) 직접 실행 및 전건 통과(`33/33 PASS`) 확인 필수.
 2. **라이브 교차검증 (Cross-Validation)**:
    - 로컬과 라이브 HTML 바이트 레벨 일치 실측: `curl -s <배포URL> | cmp - index.html`
    - 배포 URL 대상 브라우저 실측: `node tools/regress.mjs --url <배포URL>`
@@ -52,10 +52,10 @@
   ```bash
   cd course-site
   python3 build_course.py && node tools/prerender.mjs
-  node tools/regress.mjs                     # 로컬 32/32 PASS 필수
+  node tools/regress.mjs                     # 로컬 33/33 PASS 필수
   git add -A && git commit -m "..." && git push origin main
   npx --yes vercel --prod --yes             # 프로덕션 배포
   curl -s <라이브URL> | cmp - index.html     # 0바이트 차이 실측
-  node tools/regress.mjs --url <라이브URL>  # 라이브 32/32 PASS 필수
+  node tools/regress.mjs --url <라이브URL>  # 라이브 33/33 PASS 필수
   ```
-- **현재 산출물 기준**: `index.html` 1,061,642 바이트, 18개 챕터, 15개 mermaid 다이어그램(다크/라이트 30개 SVG), 회귀 검증 32개 전건 통과.
+- **현재 산출물 기준**: `index.html` 1,061,642 바이트, 18개 챕터, 15개 mermaid 다이어그램(다크/라이트 30개 SVG), 회귀 검증 33개 전건 통과.

@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "file=$(jq -er '.tool_input.file_path | select(type == \"string\" and length > 0)') && ./node_modules/.bin/prettier --write -- \"$file\""
+          }
+        ]
+      }
+    ]
+  }
+}
